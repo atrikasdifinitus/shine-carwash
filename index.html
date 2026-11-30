@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Shine Club — Book a car wash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #748078;
+      --green: #245c45;
+      --green-dark: #194733;
+      --lime: #d3ef91;
+      --paper: #f5f4ef;
+      --line: #e6e8e1;
+      --white: #fff;
+      --orange: #e88954;
+      --shadow: 0 22px 65px rgba(29, 48, 38, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 "DM Sans", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .page-shell { max-width: 1440px; margin: 0 auto; padding: 0 6.1%; }
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 36, 31, .09);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--lime);
+    }
+    .brand-name { font: 800 17px/1 "Manrope", sans-serif; letter-spacing: -.7px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { color: #647068; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 7%;
+      align-items: center;
+      padding: 55px 0 45px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #83b774; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 580px;
+      margin: 17px 0 15px;
+      font: 800 clamp(38px, 5vw, 63px)/1.07 "Manrope", sans-serif;
+      letter-spacing: -3.2px;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 440px; margin-bottom: 23px; color: #727d75; font-size: 15px; line-height: 1.8; }
+    .hero-proof { display: flex; align-items: center; gap: 13px; color: #67736a; font-size: 11px; font-weight: 600; }
+    .avatars { display: flex; padding-left: 3px; }
+    .avatar {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      margin-left: -4px;
+      place-items: center;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: #d6ad8e;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .avatar:nth-child(2) { background: #647c6b; }
+    .avatar:nth-child(3) { background: #d18d6a; }
+    .avatar:nth-child(4) { background: #9c9b72; }
+    .proof-stars { color: #cf884a; letter-spacing: 1px; }
+    .hero-visual {
+      position: relative;
+      min-height: 300px;
+      height: 340px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #42584b url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85") center 58% / cover no-repeat;
+    }
+    .hero-visual::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(16, 29, 22, .58));
+      content: "";
+    }
+    .visual-label {
+      position: absolute;
+      z-index: 1;
+      right: 18px;
+      bottom: 17px;
+      left: 18px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      color: white;
+    }
+    .visual-label strong { display: block; font: 700 15px "Manrope", sans-serif; }
+    .visual-label small { color: rgba(255,255,255,.77); font-size: 10px; }
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      background: rgba(18, 37, 27, .55);
+      font-size: 9px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .open-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 315px;
+      gap: 22px;
+      align-items: start;
+      padding-bottom: 70px;
+    }
+    .booking-card, .summary-card {
+      border: 1px solid #e8e9e3;
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .booking-card { padding: 28px 30px 30px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: start; gap: 15px; margin-bottom: 24px; }
+    h2 { margin-bottom: 5px; font: 800 23px "Manrope", sans-serif; letter-spacing: -.8px; }
+    .section-subtitle { margin: 0; color: var(--muted); font-size: 12px; }
+    .step-label { padding-top: 6px; color: #89928b; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .step-label b { color: var(--green); }
+    .field-block { margin-top: 23px; }
+    .field-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .field-number {
+      display: grid;
+      width: 21px;
+      height: 21px;
+      place-items: center;
+      border-radius: 7px;
+      background: #edf4ec;
+      color: var(--green);
+      font-size: 10px;
+    }
+    .location-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .location-option, .package-option, .time-option {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color .16s, background .16s, transform .16s;
+    }
+    .location-option {
+      min-height: 66px;
+      padding: 11px 12px;
+      border-radius: 10px;
+    }
+    .location-option:hover, .package-option:hover, .time-option:hover { border-color: #9cb8a4; transform: translateY(-1px); }
+    .location-option.selected, .package-option.selected, .time-option.selected {
+      border-color: var(--green);
+      background: #f2f7f0;
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+    .location-option strong { display: block; margin-bottom: 3px; font-size: 11px; }
+    .location-option span { color: var(--muted); font-size: 9px; }
+    .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .package-option { min-height: 121px; padding: 13px 14px; border-radius: 11px; }
+    .package-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .package-option strong { font: 700 12px "Manrope", sans-serif; }
+    .package-option .price { color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .package-option p { min-height: 30px; margin: 9px 0 8px; color: #78827b; font-size: 10px; line-height: 1.55; }
+    .package-time { color: #8c958e; font-size: 9px; }
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .date-input, .text-input, .select-input {
+      width: 100%;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .date-input:focus, .text-input:focus, .select-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,92,69,.09); }
+    .time-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .time-option { padding: 9px 4px; border-radius: 8px; font-size: 10px; font-weight: 600; text-align: center; }
+    .time-option:disabled { cursor: not-allowed; opacity: .4; text-decoration: line-through; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .input-label { display: block; margin-bottom: 6px; color: #657168; font-size: 10px; font-weight: 600; }
+    .phone-wrap { display: flex; }
+    .phone-prefix {
+      display: grid;
+      min-width: 52px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-right: 0;
+      border-radius: 9px 0 0 9px;
+      background: #f8f9f6;
+      color: #68756c;
+      font-size: 11px;
+    }
+    .phone-wrap .text-input { border-radius: 0 9px 9px 0; }
+    .notification-choice { display: flex; align-items: center; gap: 14px; margin-top: 13px; color: #7a857d; font-size: 10px; }
+    .notification-choice label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .notification-choice input { accent-color: var(--green); }
+    .form-message { margin: 12px 0 0; color: #a53d2d; font-size: 11px; }
+    .form-message:empty { display: none; }
+    .reserve-button:disabled { cursor: wait; opacity: .7; transform: none; }
+    .summary-card { position: sticky; top: 20px; overflow: hidden; }
+    .summary-main { padding: 21px 21px 18px; }
+    .summary-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 17px; }
+    .summary-heading h3 { margin: 0; font: 700 14px "Manrope", sans-serif; }
+    .edit-link { border: 0; background: none; color: var(--green); font-size: 10px; font-weight: 700; }
+    .summary-line { display: flex; justify-content: space-between; gap: 10px; margin: 11px 0; color: #78827a; font-size: 10px; }
+    .summary-line strong { color: #26342c; font-weight: 600; text-align: right; }
+    .summary-divider { height: 1px; margin: 15px 0; background: var(--line); }
+    .total-line { display: flex; align-items: end; justify-content: space-between; color: var(--ink); font-size: 11px; font-weight: 700; }
+    .total-line strong { color: var(--green); font: 800 20px "Manrope", sans-serif; }
+    .deposit-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding: 11px; border-radius: 9px; background: #f3f7ef; }
+    .deposit-box span { color: #68766b; font-size: 9px; }
+    .deposit-box strong { color: var(--green); font-size: 11px; }
+    .reserve-button {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background .15s, transform .15s;
+    }
+    .reserve-button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .secure-note { margin: 10px 0 0; color: #929b93; font-size: 9px; text-align: center; }
+    .summary-footer { display: flex; gap: 9px; padding: 13px 20px; border-top: 1px solid var(--line); background: #fbfcfa; }
+    .footer-icon { color: var(--green); font-size: 15px; }
+    .summary-footer p { margin: 0; color: #77827a; font-size: 9px; line-height: 1.5; }
+    .summary-footer strong { color: #435248; }
+    .bottom-note { padding: 13px 0 26px; border-top: 1px solid rgba(23, 36, 31, .09); color: #879088; font-size: 10px; text-align: center; }
+
+    .confirmation {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(18, 34, 26, .57);
+      backdrop-filter: blur(5px);
+    }
+    .confirmation.open { display: grid; }
+    .confirmation-card { width: min(100%, 440px); padding: 30px; border-radius: 18px; background: white; box-shadow: 0 28px 90px rgba(0,0,0,.2); }
+    .confirm-icon { display: grid; width: 48px; height: 48px; margin-bottom: 15px; place-items: center; border-radius: 15px; background: #eaf3e8; color: var(--green); font-size: 23px; }
+    .confirmation-card h2 { margin-bottom: 7px; font-size: 24px; }
+    .confirmation-card > p { margin-bottom: 18px; color: #78827b; font-size: 12px; }
+    .tracking-card { padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfa; }
+    .tracking-top { display: flex; justify-content: space-between; color: #6f7a72; font-size: 10px; }
+    .tracking-top strong { color: var(--green); }
+    .track-progress { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 4px 13px; }
+    .track-step { position: relative; height: 2px; background: #dfe5dc; }
+    .track-step::before { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border: 2px solid #dfe5dc; border-radius: 50%; background: white; content: ""; }
+    .track-step.done { background: #8eb28b; }
+    .track-step.done::before { border-color: var(--green); background: var(--green); }
+    .track-labels { display: flex; justify-content: space-between; color: #8c958e; font-size: 8px; }
+    .sms-preview { display: flex; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 10px; background: #f2f6ef; }
+    .sms-preview span { color: var(--green); font-size: 15px; }
+    .sms-preview p { margin: 0; color: #718074; font-size: 10px; line-height: 1.55; }
+    .sms-preview strong { color: #3e5745; }
+    .close-confirmation { width: 100%; margin-top: 16px; }
+
+    @media (max-width: 900px) {
+      .page-shell { padding: 0 4%; }
+      .hero { gap: 4%; }
+      .booking-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; }
+      .booking-card { padding: 24px 20px; }
+      .location-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .page-shell { padding: 0 18px; }
+      .topbar { height: 68px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links { gap: 0; }
+      .hero { grid-template-columns: 1fr; gap: 23px; padding: 38px 0 28px; }
+      h1 { max-width: 440px; font-size: 45px; letter-spacing: -2.5px; }
+      .hero-copy { font-size: 13px; }
+      .hero-visual { min-height: 220px; height: 230px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .summary-card { position: static; grid-row: 1; }
+      .booking-card { padding: 22px 17px; }
+      .section-heading { margin-bottom: 18px; }
+      .package-grid { grid-template-columns: 1fr; }
+      .package-option { min-height: 0; }
+      .package-option p { min-height: 0; margin: 6px 0; }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+      .summary-main { padding: 17px; }
+      .summary-footer { padding: 12px 17px; }
+      .bottom-note { font-size: 9px; }
+    }
+    @media (max-width: 390px) {
+      .details-grid, .form-row { grid-template-columns: 1fr; gap: 11px; }
+      h1 { font-size: 39px; }
+      .location-option { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shine Club home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.8 9l6.2 2-6.2 2-1.8 6.2L10.2 13 4 11l6.2-2L12 2.8Z" fill="currentColor"/><path d="m19.2 16 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">shineclub<span style="color:#76a56c">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#booking">Our washes</a>
+        <button class="nav-cta" type="button" onclick="document.querySelector('#booking').scrollIntoView({behavior:'smooth'})">Book a wash <span aria-hidden="true">↗</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Kampala's better car wash</div>
+          <h1>Your weekend.<br><span>Not the queue.</span></h1>
+          <p class="hero-copy">Book a proper clean at a time that works for you. Save your booking and send the receipt to our team on WhatsApp, then get on with your day.</p>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span class="avatar">JM</span><span class="avatar">AK</span><span class="avatar">SN</span><span class="avatar">+</span></div>
+            <span><span class="proof-stars">★★★★★</span> &nbsp;Loved by Kampala drivers</span>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="A freshly detailed dark car">
+          <div class="visual-label">
+            <div><strong>Good care. No guesswork.</strong><small>Executive washes, right around the corner.</small></div>
+            <span class="open-pill"><i></i> OPEN TODAY</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-layout" id="booking" aria-label="Book your car wash">
+        <form class="booking-card" id="booking-form">
+          <div class="section-heading">
+            <div><h2>Book your wash</h2><p class="section-subtitle">A few details, then you're all set.</p></div>
+            <span class="step-label"><b>01</b> / 03 &nbsp; Choose your wash</span>
+          </div>
+
+          <div class="field-block">
+            <div class="field-title"><span class="field-number">1</span> Choose a location</div>
+            <div class="location-grid" role="group" aria-label="Wash location">
+              <button class="location-option selected" type="button" data-location="Kololo"><strong>Kololo</strong><span>Acacia Avenue</span></button>
+              <button class="location-option" type="button" data-location="Ntinda"><strong>Ntinda</strong><span> by Capital Shoppers</span></button>
+              <button class="location-option" type="button" data-location="Bugolobi"><strong>Bugolobi</strong><span>Village Mall</span></button>
+              <button class="location-option" type="button" data-location="Makindye"><strong>Makindye</strong><span>Kansanga Road</span></button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-title"><span class="field-number">2</span> Pick your wash</div>
+            <div class="package-grid" role="group" aria-label="Wash package">
+              <button class="package-option selected" type="button" data-package="Full Body + Engine Wash" data-price="25000" data-duration="60 min">
+                <span class="package-top"><strong>Full Body + Engine Wash</strong><span class="price">UGX 25k</span></span>
+                <p>Full body hand wash, wheels, windows &amp; engine bay.</p><span class="package-time">◷ &nbsp;60 min</span>
+              </button>
+              <button class="package-option" type="button" data-package="Executive Clean" data-price="45000" data-duration="60 min">
+                <span class="package-top"><strong>Executive Clean</strong><span class="price">UGX 45k</span></span>
+                <p>Exterior wash plus a thorough interior refresh.</p><span class="package-time">◷ &nbsp;60 min</span>
+              </button>
+              <button class="package-option" type="button" data-package="Full Detail" data-price="120000" data-duration="2 hrs">
+                <span class="package-top"><strong>Full Detail</strong><span class="price">UGX 120k</span></span>
+                <p>Deep interior detail and a showroom-ready shine.</p><span class="package-time">◷ &nbsp;2 hrs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-title"><span class="field-number">3</span> Pick a date &amp; time</div>
+            <div class="details-grid">
+              <label><span class="input-label">Wash date</span><input class="date-input" id="wash-date" type="date" required></label>
+              <label><span class="input-label">Vehicle</span>
+                <select class="select-input" id="vehicle" required>
+                  <option value="Saloon">Saloon</option><option value="SUV / 4x4">SUV / 4x4</option><option value="Pickup">Pickup</option><option value="Van">Van</option>
+                </select>
+              </label>
+            </div>
+            <div class="time-grid" id="time-grid" role="group" aria-label="Available booking times" style="margin-top:11px">
+              <button class="time-option" type="button" data-time="9:00 AM">9:00 AM</button>
+              <button class="time-option" type="button" data-time="10:30 AM">10:30 AM</button>
+              <button class="time-option" type="button" data-time="12:00 PM">12:00 PM</button>
+              <button class="time-option selected" type="button" data-time="2:00 PM">2:00 PM</button>
+              <button class="time-option" type="button" data-time="3:30 PM">3:30 PM</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-title"><span class="field-number">4</span> Your details &amp; ready alert</div>
+            <div class="form-row">
+              <label><span class="input-label">Your name</span><input class="text-input" id="customer-name" type="text" placeholder="e.g. Alex Kato" autocomplete="name" required></label>
+              <label><span class="input-label">Mobile number</span><span class="phone-wrap"><span class="phone-prefix">+256</span><input class="text-input" id="customer-phone" type="tel" placeholder="7XX XXX XXX" autocomplete="tel-national" pattern="[0-9 ]{9,11}" title="Enter a 9-digit Ugandan mobile number" required></span></label>
+            </div>
+            <div class="form-row" style="margin-top:12px">
+              <label><span class="input-label">Car plate</span><input class="text-input" id="car-plate" type="text" placeholder="e.g. UBG 123X" pattern="[A-Za-z]{2,3} ?[0-9]{3,4}[A-Za-z]" title="Enter a plate like UBG 123X" maxlength="9" autocapitalize="characters" required></label>
+            </div>
+            <div class="notification-choice">
+              <span>Preferred ready alert</span>
+              <label><input type="checkbox" name="alert" value="WhatsApp" checked> WhatsApp</label>
+              <label><input type="checkbox" name="alert" value="SMS" checked> SMS</label>
+            </div>
+            <p class="form-message" id="form-message" role="alert"></p>
+          </div>
+        </form>
+
+        <aside class="summary-card" aria-label="Booking summary">
+          <div class="summary-main">
+            <div class="summary-heading"><h3>Your booking</h3><button type="button" class="edit-link" onclick="document.querySelector('#booking').scrollIntoView({behavior:'smooth'})">EDIT</button></div>
+            <div class="summary-line"><span>Location</span><strong id="summary-location">Kololo</strong></div>
+            <div class="summary-line"><span>Wash</span><strong id="summary-package">Express Exterior</strong></div>
+            <div class="summary-line"><span>Date &amp; time</span><strong id="summary-time">Choose a date · 2:00 PM</strong></div>
+            <div class="summary-line"><span>Vehicle</span><strong id="summary-vehicle">Saloon</strong></div>
+            <div class="summary-divider"></div>
+            <div class="total-line"><span>Wash total</span><strong id="summary-total">UGX 25,000</strong></div>
+            <div class="deposit-box"><span>Deposit due at the wash (not collected online)</span><strong>UGX 5,000</strong></div>
+            <button type="submit" form="booking-form" class="reserve-button">Confirm booking</button>
+            <p class="secure-note">No online charge in this step. You'll send your booking receipt to our manager on WhatsApp.</p>
+          </div>
+          <div class="summary-footer" id="how-it-works">
+            <span class="footer-icon" aria-hidden="true">◉</span>
+            <p><strong>No more waiting around.</strong><br>Your preferred alert is saved with the booking for the attendant.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="bottom-note">Made for Kampala drivers &nbsp;·&nbsp; Kololo &nbsp;·&nbsp; Ntinda &nbsp;·&nbsp; Bugolobi &nbsp;·&nbsp; Makindye</footer>
+  </div>
+
+  <div class="confirmation" id="confirmation" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="confirmation-card">
+      <div class="confirm-icon" aria-hidden="true">✓</div>
+      <h2 id="confirm-title">Booking saved.</h2>
+      <p id="confirmation-copy">We've saved your slot. Here's what happens next.</p>
+      <div class="tracking-card">
+        <div class="tracking-top"><span>Booking <strong id="booking-reference">SC-000000</strong></span><strong id="tracker-status">Awaiting attendant</strong></div>
+        <div class="track-progress" aria-label="Booking progress">
+          <span class="track-step done"></span><span class="track-step"></span><span class="track-step"></span>
+        </div>
+        <div class="track-labels"><span>Booking saved</span><span>Wash in progress</span><span>Ready to collect</span></div>
+      </div>
+      <div class="sms-preview"><span aria-hidden="true">▣</span><p><strong>Booking saved.</strong> Tap below to open WhatsApp and send this receipt to our manager. Your ready-alert preference is saved for the attendant.</p></div>
+      <a class="reserve-button close-confirmation" id="whatsapp-receipt" href="#" target="_blank" rel="noopener noreferrer" style="display:grid;place-items:center;text-decoration:none">Open WhatsApp receipt</a>
+      <button class="reserve-button close-confirmation" id="close-confirmation" type="button">Done</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var selectedLocation = "Kololo";
+      var selectedPackage = "Full Body + Engine Wash";
+      var selectedPrice = 25000;
+      var selectedDuration = "60 min";
+      var selectedTime = "2:00 PM";
+      var dateInput = document.getElementById("wash-date");
+      var form = document.getElementById("booking-form");
+      var submitButton = document.querySelector('.reserve-button[form="booking-form"]');
+      var formMessage = document.getElementById("form-message");
+
+      function todayLocal() {
+        var date = new Date();
+        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+        return date.toISOString().slice(0, 10);
+      }
+
+      dateInput.min = todayLocal();
+      dateInput.value = todayLocal();
+
+      function formatDate(value) {
+        if (!value) return "Choose a date";
+        return new Date(value + "T12:00:00").toLocaleDateString("en-UG", { day: "numeric", month: "short" });
+      }
+
+      function updateSummary() {
+        document.getElementById("summary-location").textContent = selectedLocation;
+        document.getElementById("summary-package").textContent = selectedPackage;
+        document.getElementById("summary-time").textContent = formatDate(dateInput.value) + " · " + selectedTime;
+        document.getElementById("summary-vehicle").textContent = document.getElementById("vehicle").value;
+        document.getElementById("summary-total").textContent = "UGX " + selectedPrice.toLocaleString("en-UG");
+      }
+
+      document.querySelectorAll(".location-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".location-option").forEach(function (item) { item.classList.remove("selected"); });
+          button.classList.add("selected");
+          selectedLocation = button.dataset.location;
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll(".package-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".package-option").forEach(function (item) { item.classList.remove("selected"); });
+          button.classList.add("selected");
+          selectedPackage = button.dataset.package;
+          selectedPrice = Number(button.dataset.price);
+          selectedDuration = button.dataset.duration;
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll(".time-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".time-option").forEach(function (item) { item.classList.remove("selected"); });
+          button.classList.add("selected");
+          selectedTime = button.dataset.time;
+          updateSummary();
+        });
+      });
+
+      dateInput.addEventListener("change", updateSummary);
+      document.getElementById("vehicle").addEventListener("change", updateSummary);
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!this.reportValidity()) return;
+
+        var alerts = Array.from(document.querySelectorAll('input[name="alert"]:checked')).map(function (input) { return input.value; });
+        if (alerts.length === 0) {
+          formMessage.textContent = "Choose WhatsApp or SMS as a ready-alert preference.";
+          return;
+        }
+
+        var config = window.SHINECLUB_CONFIG || {};
+        var supabaseUrl = (config.supabaseUrl || "").trim().replace(/\/+$/, "");
+        var supabaseAnonKey = (config.supabaseAnonKey || "").trim();
+        var managerWhatsApp = (config.managerWhatsApp || "").replace(/\D/g, "");
+        if (!supabaseUrl || !supabaseAnonKey || !managerWhatsApp) {
+          formMessage.textContent = "Booking setup is incomplete. Add the Supabase project URL, anon key, and manager WhatsApp number in config.js.";
+          return;
+        }
+        if (!/^[1-9][0-9]{7,14}$/.test(managerWhatsApp)) {
+          formMessage.textContent = "Set the manager WhatsApp number in config.js using international digits only, for example 2567XXXXXXXX.";
+          return;
+        }
+        if (!/^https:\/\/[^/]+$/.test(supabaseUrl)) {
+          formMessage.textContent = "The Supabase project URL in config.js must be a valid HTTPS project URL.";
+          return;
+        }
+
+        var phoneDigits = document.getElementById("customer-phone").value.replace(/\D/g, "");
+        if (phoneDigits.length !== 9) {
+          formMessage.textContent = "Enter a 9-digit Ugandan mobile number after +256.";
+          return;
+        }
+        var customerPhone = "+256" + phoneDigits;
+        var carPlate = document.getElementById("car-plate").value.trim().toUpperCase().replace(/\s+/g, " ");
+        var bookingReference = "SC-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        var booking = {
+          booking_ref: bookingReference,
+          customer_name: document.getElementById("customer-name").value.trim(),
+          phone: customerPhone,
+          car_plate: carPlate,
+          service: selectedPackage,
+          service_price: selectedPrice,
+          service_duration: selectedDuration,
+          location: selectedLocation,
+          booking_date: dateInput.value,
+          time_slot: selectedTime,
+          vehicle: document.getElementById("vehicle").value,
+          alert_methods: alerts,
+          deposit_amount: 5000,
+          status: "booked"
+        };
+        var receipt = [
+          "SHINE CLUB — BOOKING RECEIPT",
+          "Booking: " + bookingReference,
+          "Name: " + booking.customer_name,
+          "Phone: " + booking.phone,
+          "Car plate: " + booking.car_plate,
+          "Service: " + booking.service + " — UGX " + booking.service_price.toLocaleString("en-UG"),
+          "Date/time: " + dateInput.value + " at " + selectedTime,
+          "Location: " + selectedLocation,
+          "Vehicle: " + booking.vehicle,
+          "Ready alert preference: " + alerts.join(", "),
+          "Deposit: UGX 5,000"
+        ].join("\n");
+        var whatsappUrl = "https://wa.me/" + managerWhatsApp + "?text=" + encodeURIComponent(receipt);
+        var whatsappTab = window.open("about:blank", "_blank");
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving your booking…";
+        formMessage.textContent = "";
+
+        try {
+          var response = await fetch(supabaseUrl + "/rest/v1/bookings", {
+            method: "POST",
+            headers: {
+              "apikey": supabaseAnonKey,
+              "Authorization": "Bearer " + supabaseAnonKey,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(booking)
+          });
+          if (!response.ok) {
+            var errorText = await response.text();
+            var errorMessage = errorText;
+            try {
+              var errorData = JSON.parse(errorText);
+              errorMessage = errorData.message || errorData.error_description || errorData.error || errorText;
+            } catch (parseError) {
+              errorMessage = errorText || response.statusText;
+            }
+            throw new Error("Booking could not be saved (" + response.status + "): " + errorMessage);
+          }
+
+          if (whatsappTab) {
+            try {
+              whatsappTab.location.href = whatsappUrl;
+            } catch (navigationError) {
+              whatsappTab.close();
+            }
+          }
+          document.getElementById("booking-reference").textContent = bookingReference;
+          document.getElementById("tracker-status").textContent = "Awaiting attendant";
+          document.getElementById("confirmation-copy").textContent =
+            "We've saved your request for " + selectedPackage.toLowerCase() + " at Shine Club " +
+            selectedLocation + " on " + formatDate(dateInput.value) + " at " + selectedTime +
+            ". The attendant will confirm the slot. Allow about " + selectedDuration + " for your wash.";
+          document.getElementById("whatsapp-receipt").href = whatsappUrl;
+          document.getElementById("confirmation").classList.add("open");
+          document.getElementById("close-confirmation").focus();
+        } catch (error) {
+          if (whatsappTab) whatsappTab.close();
+          formMessage.textContent = error.message || "Booking could not be saved. Please try again.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Confirm booking";
+        }
+      });
+
+      document.getElementById("close-confirmation").addEventListener("click", function () {
+        document.getElementById("confirmation").classList.remove("open");
+      });
+      document.getElementById("confirmation").addEventListener("click", function (event) {
+        if (event.target === this) this.classList.remove("open");
+      });
+      updateSummary();
+    }());
+  </script>
+</body>
+</html>

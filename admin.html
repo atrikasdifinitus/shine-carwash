@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Attendant desk — Shine Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #748078;
+      --green: #245c45;
+      --green-dark: #194733;
+      --lime: #d3ef91;
+      --paper: #f5f4ef;
+      --line: #e6e8e1;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 "DM Sans", sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .page-shell { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(23,36,31,.1); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 11px; background: var(--green); color: var(--lime); }
+    .brand-name { font: 800 16px/1 "Manrope", sans-serif; letter-spacing: -.6px; }
+    .desk-label { color: var(--muted); font-size: 11px; font-weight: 700; }
+    main { padding: 38px 0 70px; }
+    .login-card { width: min(100%, 410px); margin: 7vh auto 0; padding: 27px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 18px 50px rgba(29,48,38,.07); }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    h1 { margin: 8px 0 5px; font: 800 26px "Manrope", sans-serif; letter-spacing: -.9px; }
+    .subtitle { margin: 0 0 21px; color: var(--muted); font-size: 12px; }
+    .field-label { display: block; margin: 13px 0 6px; color: #647168; font-size: 10px; font-weight: 700; }
+    .input { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+    .input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,92,69,.09); }
+    .button { min-height: 43px; padding: 0 15px; border: 0; border-radius: 9px; background: var(--green); color: white; font-size: 11px; font-weight: 700; transition: background .15s, transform .15s; }
+    .button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .button:disabled { cursor: wait; opacity: .65; transform: none; }
+    .login-button { width: 100%; margin-top: 19px; }
+    .notice { margin: 13px 0 0; color: #a53d2d; font-size: 11px; }
+    .notice:empty { display: none; }
+    .dashboard[hidden], .login-card[hidden] { display: none; }
+    .dashboard-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 3px 0 20px; }
+    .dashboard-header h1 { margin: 6px 0 3px; font-size: 30px; }
+    .dashboard-header .subtitle { margin: 0; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .button-secondary { border: 1px solid #dfe4dc; background: white; color: #3d5043; }
+    .button-secondary:hover { background: #f8faf6; }
+    .summary-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 12px 15px; border: 1px solid #e8e9e3; border-radius: 11px; background: white; color: #647168; font-size: 11px; }
+    .summary-strip strong { color: var(--green); font: 800 17px "Manrope", sans-serif; }
+    .booking-list { display: grid; gap: 11px; }
+    .booking-card { padding: 16px; border: 1px solid #e8e9e3; border-radius: 12px; background: white; box-shadow: 0 7px 22px rgba(29,48,38,.035); }
+    .booking-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .plate { font: 800 20px "Manrope", sans-serif; letter-spacing: .3px; }
+    .customer { margin-top: 2px; color: #6f7a72; font-size: 11px; }
+    .status { padding: 5px 8px; border-radius: 20px; background: #fff2df; color: #966128; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .status.ready { background: #eaf3e8; color: var(--green); }
+    .booking-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; padding: 12px 0; border-top: 1px solid #eef0ea; border-bottom: 1px solid #eef0ea; }
+    .detail-label { display: block; margin-bottom: 3px; color: #8a948d; font-size: 9px; }
+    .detail-value { color: #35443a; font-size: 10px; font-weight: 600; overflow-wrap: anywhere; }
+    .booking-actions { display: flex; align-items: center; gap: 12px; }
+    .ready-button { min-height: 39px; padding: 0 14px; background: #2b8156; }
+    .ready-button:hover { background: #206943; }
+    .booking-reference { color: #929b93; font-size: 9px; }
+    .whatsapp-fallback { color: var(--green); font-size: 10px; font-weight: 700; }
+    .empty-state { padding: 35px 20px; border: 1px dashed #d9e0d7; border-radius: 12px; background: rgba(255,255,255,.55); color: #758078; font-size: 12px; text-align: center; }
+    .loading-state { padding: 25px; color: var(--muted); font-size: 11px; text-align: center; }
+
+    @media (max-width: 600px) {
+      .page-shell { padding: 0 16px; }
+      .topbar { height: 65px; }
+      main { padding-top: 25px; }
+      .dashboard-header { align-items: start; flex-direction: column; }
+      .dashboard-header h1 { font-size: 26px; }
+      .header-actions { width: 100%; }
+      .header-actions .button { flex: 1; }
+      .booking-details { grid-template-columns: 1fr 1fr; gap: 12px 8px; }
+      .booking-head { align-items: start; }
+      .booking-actions { align-items: start; flex-direction: column; gap: 7px; }
+      .ready-button { width: 100%; }
+      .login-card { margin-top: 5vh; padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Shine Club home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.8 9l6.2 2-6.2 2-1.8 6.2L10.2 13 4 11l6.2-2L12 2.8Z" fill="currentColor"/><path d="m19.2 16 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">shineclub<span style="color:#76a56c">.</span></span>
+      </a>
+      <span class="desk-label">ATTENDANT DESK</span>
+    </header>
+
+    <main>
+      <section class="login-card" id="login-panel">
+        <div class="eyebrow">Team access</div>
+        <h1>Attendant sign in</h1>
+        <p class="subtitle">Sign in with your Shine Club attendant account to view today's bookings.</p>
+        <form id="login-form">
+          <label class="field-label" for="email">Email</label>
+          <input class="input" id="email" type="email" autocomplete="username" required>
+          <label class="field-label" for="password">Password</label>
+          <input class="input" id="password" type="password" autocomplete="current-password" required>
+          <button class="button login-button" id="login-button" type="submit">Sign in</button>
+        </form>
+        <p class="notice" id="login-notice" role="alert"></p>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dashboard-header">
+          <div>
+            <div class="eyebrow">Today's wash queue</div>
+            <h1>Attendant desk</h1>
+            <p class="subtitle" id="today-label"></p>
+          </div>
+          <div class="header-actions">
+            <button class="button button-secondary" id="refresh-button" type="button">Refresh list</button>
+            <button class="button button-secondary" id="logout-button" type="button">Sign out</button>
+          </div>
+        </div>
+        <div class="summary-strip"><span>Today's bookings</span><strong id="booking-count">0</strong></div>
+        <p class="notice" id="dashboard-notice" role="alert"></p>
+        <div class="booking-list" id="booking-list" aria-live="polite">
+          <div class="loading-state">Loading today's bookings…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var session = null;
+      var refreshTimer = null;
+      var isLoading = false;
+      var loginForm = document.getElementById("login-form");
+      var loginButton = document.getElementById("login-button");
+      var loginNotice = document.getElementById("login-notice");
+      var dashboardNotice = document.getElementById("dashboard-notice");
+      var loginPanel = document.getElementById("login-panel");
+      var dashboard = document.getElementById("dashboard");
+      var bookingList = document.getElementById("booking-list");
+
+      function getConfig() {
+        var config = window.SHINECLUB_CONFIG || {};
+        var url = (config.supabaseUrl || "").trim().replace(/\/+$/, "");
+        var key = (config.supabaseAnonKey || "").trim();
+        if (!url || !key || !/^https:\/\/[^/]+$/.test(url)) {
+          throw new Error("Booking setup is incomplete. Add a valid Supabase URL and anon key in config.js.");
+        }
+        return { url: url, key: key };
+      }
+
+      async function readResponse(response) {
+        var text = await response.text();
+        if (!text) return null;
+        try {
+          return JSON.parse(text);
+        } catch (error) {
+          throw new Error("The server returned an unreadable response.");
+        }
+      }
+
+      function responseError(data, response) {
+        return (data && (data.message || data.error_description || data.error)) ||
+          response.statusText || "Request failed.";
+      }
+
+      function todayLocal() {
+        var date = new Date();
+        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+        return date.toISOString().slice(0, 10);
+      }
+
+      function formatDate(value) {
+        return new Date(value + "T12:00:00").toLocaleDateString("en-UG", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+      }
+
+      function setNotice(element, message) {
+        element.textContent = message || "";
+      }
+
+      function timeInMinutes(value) {
+        var parts = value.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
+        if (!parts) return Number.MAX_SAFE_INTEGER;
+        var hour = Number(parts[1]) % 12;
+        if (parts[3] === "PM") hour += 12;
+        return hour * 60 + Number(parts[2]);
+      }
+
+      function addDetail(parent, label, value) {
+        var item = document.createElement("div");
+        var caption = document.createElement("span");
+        var content = document.createElement("span");
+        item.className = "detail";
+        caption.className = "detail-label";
+        content.className = "detail-value";
+        caption.textContent = label;
+        content.textContent = value;
+        item.append(caption, content);
+        parent.appendChild(item);
+      }
+
+      function renderBookings(bookings) {
+        bookingList.replaceChildren();
+        document.getElementById("booking-count").textContent = String(bookings.length);
+        if (bookings.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No bookings for today yet.";
+          bookingList.appendChild(empty);
+          return;
+        }
+
+        bookings.forEach(function (booking) {
+          var card = document.createElement("article");
+          var head = document.createElement("div");
+          var identity = document.createElement("div");
+          var plate = document.createElement("div");
+          var customer = document.createElement("div");
+          var status = document.createElement("span");
+          var details = document.createElement("div");
+          var actions = document.createElement("div");
+          var readyButton = document.createElement("button");
+          var reference = document.createElement("span");
+          var fallback = document.createElement("a");
+
+          card.className = "booking-card";
+          head.className = "booking-head";
+          identity.className = "identity";
+          plate.className = "plate";
+          customer.className = "customer";
+          status.className = "status" + (booking.status === "ready" ? " ready" : "");
+          details.className = "booking-details";
+          actions.className = "booking-actions";
+          readyButton.className = "button ready-button";
+          readyButton.type = "button";
+          reference.className = "booking-reference";
+          fallback.className = "whatsapp-fallback";
+          fallback.target = "_blank";
+          fallback.rel = "noopener noreferrer";
+          fallback.hidden = true;
+
+          plate.textContent = booking.car_plate;
+          customer.textContent = booking.customer_name + " · " + booking.phone;
+          status.textContent = booking.status === "ready" ? "Ready" : booking.status.replace(/_/g, " ");
+          readyButton.textContent = booking.status === "ready" ? "Notify again on WhatsApp" : "Car Ready — Notify Customer";
+          reference.textContent = booking.booking_ref;
+          addDetail(details, "TIME", booking.time_slot);
+          addDetail(details, "SERVICE", booking.service + " · UGX " + Number(booking.service_price).toLocaleString("en-UG"));
+          addDetail(details, "LOCATION", booking.location);
+          addDetail(details, "VEHICLE", booking.vehicle);
+
+          identity.append(plate, customer);
+          head.append(identity, status);
+          actions.append(readyButton, reference, fallback);
+          card.append(head, details, actions);
+          bookingList.appendChild(card);
+
+          readyButton.addEventListener("click", function () {
+            markCarReady(booking, readyButton, fallback);
+          });
+        });
+      }
+
+      async function loadBookings() {
+        if (!session || isLoading) return;
+        isLoading = true;
+        var refreshButton = document.getElementById("refresh-button");
+        refreshButton.disabled = true;
+        setNotice(dashboardNotice, "");
+        try {
+          var config = getConfig();
+          var date = todayLocal();
+          var query = new URLSearchParams({
+            select: "booking_ref,customer_name,phone,car_plate,service,service_price,location,booking_date,time_slot,vehicle,status",
+            booking_date: "eq." + date
+          });
+          var response = await fetch(config.url + "/rest/v1/bookings?" + query.toString(), {
+            headers: {
+              "apikey": config.key,
+              "Authorization": "Bearer " + session.accessToken,
+              "Accept": "application/json"
+            }
+          });
+          var data = await readResponse(response);
+          if (!response.ok) throw new Error("Could not load bookings (" + response.status + "): " + responseError(data, response));
+          if (!Array.isArray(data)) throw new Error("The bookings response was not a list.");
+          data.sort(function (a, b) { return timeInMinutes(a.time_slot) - timeInMinutes(b.time_slot); });
+          document.getElementById("today-label").textContent = formatDate(date);
+          renderBookings(data);
+        } catch (error) {
+          setNotice(dashboardNotice, error.message || "Could not load today's bookings.");
+          if (!bookingList.children.length) {
+            var failure = document.createElement("div");
+            failure.className = "empty-state";
+            failure.textContent = "Bookings could not be loaded. Check your connection and refresh.";
+            bookingList.replaceChildren(failure);
+          }
+        } finally {
+          isLoading = false;
+          refreshButton.disabled = false;
+        }
+      }
+
+      async function markCarReady(booking, button, fallback) {
+        var config;
+        var whatsappTab = window.open("about:blank", "_blank");
+        button.disabled = true;
+        button.textContent = "Updating booking…";
+        setNotice(dashboardNotice, "");
+        try {
+          config = getConfig();
+          var filter = new URLSearchParams({ booking_ref: "eq." + booking.booking_ref });
+          var response = await fetch(config.url + "/rest/v1/bookings?" + filter.toString(), {
+            method: "PATCH",
+            headers: {
+              "apikey": config.key,
+              "Authorization": "Bearer " + session.accessToken,
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+              "Prefer": "return=representation"
+            },
+            body: JSON.stringify({ status: "ready" })
+          });
+          var updated = await readResponse(response);
+          if (!response.ok) throw new Error("Could not update this booking (" + response.status + "): " + responseError(updated, response));
+          if (!Array.isArray(updated) || updated.length === 0) {
+            throw new Error("The booking was not updated. Check attendant permissions and refresh the list.");
+          }
+
+          booking.status = "ready";
+          button.textContent = "Notify again on WhatsApp";
+          button.disabled = false;
+          var card = button.closest(".booking-card");
+          var badge = card.querySelector(".status");
+          badge.textContent = "Ready";
+          badge.classList.add("ready");
+
+          var message = "Hello " + booking.customer_name + ", your car (" + booking.car_plate +
+            ") is clean and ready for pickup at " + booking.location + " Executive Car Wash!";
+          var phone = booking.phone.replace(/\D/g, "");
+          var whatsappUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+          fallback.href = whatsappUrl;
+          fallback.textContent = "Open WhatsApp message";
+          fallback.hidden = false;
+          if (whatsappTab) {
+            try {
+              whatsappTab.location.href = whatsappUrl;
+            } catch (navigationError) {
+              whatsappTab.close();
+            }
+          }
+          setNotice(dashboardNotice, "Booking marked ready. Send the message in WhatsApp to notify the customer.");
+        } catch (error) {
+          if (whatsappTab) whatsappTab.close();
+          button.disabled = false;
+          button.textContent = booking.status === "ready" ? "Notify again on WhatsApp" : "Car Ready — Notify Customer";
+          setNotice(dashboardNotice, error.message || "Could not update this booking.");
+        }
+      }
+
+      loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!loginForm.reportValidity()) return;
+        loginButton.disabled = true;
+        loginButton.textContent = "Signing in…";
+        setNotice(loginNotice, "");
+        try {
+          var config = getConfig();
+          var response = await fetch(config.url + "/auth/v1/token?grant_type=password", {
+            method: "POST",
+            headers: { "apikey": config.key, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: document.getElementById("email").value.trim(),
+              password: document.getElementById("password").value
+            })
+          });
+          var data = await readResponse(response);
+          if (!response.ok) throw new Error("Sign in failed (" + response.status + "): " + responseError(data, response));
+          if (!data || !data.access_token || !data.user ||
+              !data.user.app_metadata || data.user.app_metadata.role !== "attendant") {
+            throw new Error("This account does not have the attendant role. Ask an administrator to grant access.");
+          }
+          session = { accessToken: data.access_token };
+          loginPanel.hidden = true;
+          dashboard.hidden = false;
+          setNotice(loginNotice, "");
+          await loadBookings();
+          refreshTimer = window.setInterval(loadBookings, 30000);
+        } catch (error) {
+          setNotice(loginNotice, error.message || "Could not sign in.");
+        } finally {
+          loginButton.disabled = false;
+          loginButton.textContent = "Sign in";
+        }
+      });
+
+      document.getElementById("refresh-button").addEventListener("click", loadBookings);
+      document.getElementById("logout-button").addEventListener("click", function () {
+        session = null;
+        window.clearInterval(refreshTimer);
+        refreshTimer = null;
+        dashboard.hidden = true;
+        loginPanel.hidden = false;
+        loginForm.reset();
+        bookingList.replaceChildren();
+        setNotice(dashboardNotice, "");
+        setNotice(loginNotice, "You have signed out.");
+        document.getElementById("email").focus();
+      });
+    }());
+  </script>
+</body>
+</html>
